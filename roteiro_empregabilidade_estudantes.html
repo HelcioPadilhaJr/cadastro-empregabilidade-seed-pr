@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro de Cadastro – CTPS Digital & Emprega Brasil</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00875A;
+    --verde-claro: #E3F5EE;
+    --verde-medio: #00C17A;
+    --amarelo: #FFB800;
+    --amarelo-claro: #FFF8E1;
+    --azul: #1351B4;
+    --azul-claro: #E8F0FC;
+    --cinza-escuro: #1A1A2E;
+    --cinza-medio: #4A4A6A;
+    --cinza-claro: #F4F6F9;
+    --branco: #FFFFFF;
+    --vermelho: #E52207;
+    --sombra: 0 4px 20px rgba(0,0,0,0.08);
+    --sombra-hover: 0 8px 32px rgba(0,0,0,0.15);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--cinza-claro);
+    color: var(--cinza-escuro);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--azul) 0%, #0D3B8E 100%);
+    color: white;
+    padding: 40px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .header p {
+    font-size: 15px;
+    opacity: 0.85;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .header-info {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header-pill {
+    background: rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* AVISO */
+  .aviso {
+    background: var(--amarelo);
+    color: var(--cinza-escuro);
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .aviso span { font-weight: 700; }
+
+  /* MAIN */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* INTRO CARD */
+  .intro-card {
+    background: var(--verde);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-card::after {
+    content: '💼';
+    position: absolute;
+    right: 24px; top: 24px;
+    font-size: 48px;
+    opacity: 0.3;
+  }
+  .intro-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .intro-card p { font-size: 14px; line-height: 1.7; opacity: 0.92; }
+
+  /* PROGRESS */
+  .progress-bar-container {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    box-shadow: var(--sombra);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cinza-medio);
+    margin-bottom: 10px;
+  }
+  .progress-track {
+    height: 10px;
+    background: var(--cinza-claro);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul), var(--verde-medio));
+    border-radius: 100px;
+    transition: width 0.6s ease;
+    width: 0%;
+  }
+  .progress-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .progress-step-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--cinza-claro);
+    border: 2px solid #ccc;
+    transition: all 0.3s;
+  }
+  .progress-step-dot.done { background: var(--verde); border-color: var(--verde); }
+  .progress-step-dot.active { background: var(--azul); border-color: var(--azul); transform: scale(1.3); }
+
+  /* ETAPA SECTION */
+  .etapa-section {
+    margin-bottom: 28px;
+  }
+  .etapa-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .etapa-num {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .etapa-num.azul { background: var(--azul); }
+  .etapa-num.verde { background: var(--verde); }
+  .etapa-num.amarelo { background: var(--amarelo); color: var(--cinza-escuro); }
+
+  .etapa-title {
+    flex: 1;
+  }
+  .etapa-title h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--cinza-escuro);
+  }
+  .etapa-title p {
+    font-size: 13px;
+    color: var(--cinza-medio);
+    margin-top: 2px;
+  }
+
+  /* CARD PASSO */
+  .passo-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+  .passo-card:hover { box-shadow: var(--sombra-hover); }
+
+  .passo-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    cursor: pointer;
+    gap: 14px;
+    user-select: none;
+  }
+  .passo-check {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2.5px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    cursor: pointer;
+    font-size: 16px;
+    background: white;
+  }
+  .passo-check.checked {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: white;
+  }
+  .passo-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .passo-titulo {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .passo-chevron {
+    font-size: 18px;
+    color: var(--cinza-medio);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .passo-chevron.aberto { transform: rotate(180deg); }
+
+  .passo-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--cinza-claro);
+  }
+  .passo-body.aberto { display: block; }
+
+  .passo-desc {
+    font-size: 14px;
+    color: var(--cinza-medio);
+    line-height: 1.7;
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* MINI-PASSO */
+  .mini-passos { margin-top: 4px; }
+  .mini-passo {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cinza-claro);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .mini-passo:last-child { border-bottom: none; }
+  .mini-passo-num {
+    min-width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* LINK BUTTON */
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--azul);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .link-btn:hover { background: #0D3B8E; transform: translateY(-1px); }
+  .link-btn.verde-btn { background: var(--verde); }
+  .link-btn.verde-btn:hover { background: #006B47; }
+
+  /* DICA */
+  .dica {
+    background: var(--amarelo-claro);
+    border-left: 4px solid var(--amarelo);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .dica strong { color: #7A5200; display: block; margin-bottom: 4px; }
+
+  /* ALERTA */
+  .alerta {
+    background: #FFF0EE;
+    border-left: 4px solid var(--vermelho);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alerta strong { color: var(--vermelho); display: block; margin-bottom: 4px; }
+
+  /* REQUISITOS */
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .req-item {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--sombra);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .req-item .req-icon { font-size: 22px; }
+
+  /* DIVISOR */
+  .divisor {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ddd, transparent);
+    margin: 32px 0;
+  }
+
+  /* FOOTER */
+  .footer-card {
+    background: var(--cinza-escuro);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+  }
+  .footer-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .footer-card p {
+    font-size: 13px;
+    opacity: 0.75;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .footer-seed {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 20px;
+  }
+
+  /* CONCLUIDO */
+  .concluido-banner {
+    display: none;
+    background: var(--verde);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeIn 0.5s ease;
+  }
+  .concluido-banner h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .concluido-banner p { font-size: 14px; opacity: 0.9; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CHECKLIST FINAL */
+  .checklist-final {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--sombra);
+    margin-bottom: 28px;
+  }
+  .checklist-final h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    margin-bottom: 16px;
+    color: var(--cinza-escuro);
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cinza-claro);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 8px;
+    padding-left: 8px;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item:hover { background: var(--cinza-claro); }
+  .check-box {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2.5px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 13px;
+  }
+  .check-box.checked { background: var(--verde); border-color: var(--verde); color: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header { padding: 28px 16px 48px; }
+    .req-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">📋 Semana de Cadastro 2026</div>
+  <h1>Cadastro na CTPS Digital<br>e no Emprega Brasil</h1>
+  <p>Roteiro passo a passo para você entrar no mercado de trabalho formal e garantir acesso a vagas e aprendizagem profissional.</p>
+  <div class="header-info">
+    <span class="header-pill">📅 30/03 a 17/04/2026</span>
+    <span class="header-pill">👤 A partir de 14 anos</span>
+    <span class="header-pill">🏫 SEED/PR</span>
+  </div>
+</div>
+
+<!-- AVISO -->
+<div class="aviso">
+  ⚠️ <span>Importante:</span> O cadastro NÃO gera vínculo empregatício e NÃO prejudica sua vida acadêmica. É gratuito e obrigatório para trabalhar formalmente.
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- CONCLUIDO -->
+  <div class="concluido-banner" id="concluido">
+    <div style="font-size:48px;margin-bottom:12px">🎉</div>
+    <h3>Parabéns! Cadastro concluído!</h3>
+    <p>Você completou todas as etapas. Agora é só aguardar as vagas aparecerem no app da CTPS Digital!</p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <h2>Por que fazer isso?</h2>
+    <p>Sem a CTPS Digital e o cadastro no Emprega Brasil, você <strong>não pode ser contratado formalmente</strong>, nem acessar programas de Jovem Aprendiz ou vagas de emprego do governo. Este roteiro te guia em cada clique, do zero até tudo pronto.</p>
+  </div>
+
+  <!-- BARRA DE PROGRESSO -->
+  <div class="progress-bar-container">
+    <div class="progress-label">
+      <span>Seu progresso</span>
+      <span id="progress-text">0 de 5 etapas</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-steps" id="progress-dots"></div>
+  </div>
+
+  <!-- REQUISITOS -->
+  <h2 style="font-family:'Syne',sans-serif;font-size:17px;margin-bottom:14px;color:var(--cinza-escuro);">
+    📦 O que você precisa ter antes de começar
+  </h2>
+  <div class="req-grid">
+    <div class="req-item"><span class="req-icon">🪪</span> CPF válido</div>
+    <div class="req-item"><span class="req-icon">📧</span> E-mail pessoal ativo</div>
+    <div class="req-item"><span class="req-icon">📱</span> Celular (ou computador)</div>
+    <div class="req-item"><span class="req-icon">🔒</span> Dados pessoais (nome, data de nascimento)</div>
+    <div class="req-item"><span class="req-icon">🏠</span> Endereço completo</div>
+    <div class="req-item"><span class="req-icon">🎓</span> Dados escolares</div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- ====== ETAPA 1 ====== -->
+  <div class="etapa-section" data-etapa="1">
+    <div class="etapa-header">
+      <div class="etapa-num azul">1</div>
+      <div class="etapa-title">
+        <h2>Criar conta no Gov.br</h2>
+        <p>A base de tudo — é o seu login único nos serviços do governo federal</p>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="1-1">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">🌐</span>
+        <span class="passo-titulo">Acessar o site do Gov.br</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">O Gov.br é o portal único do governo federal. Você vai precisar dele para acessar tanto a CTPS Digital quanto o Emprega Brasil.</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Abra o navegador (Chrome, Firefox, Edge) no celular ou computador.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Acesse o link abaixo clicando no botão azul.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div>Clique em <strong>"Criar sua conta"</strong>.</div></div>
+        </div>
+        <a href="https://www.gov.br/pt-br/servicos/criar-sua-conta-gov.br" target="_blank" class="link-btn">🔗 Abrir Gov.br</a>
+        <div class="dica">
+          <strong>💡 Dica</strong>
+          Anote seu login e senha do Gov.br em um lugar seguro — você vai usar essa conta várias vezes na vida.
+        </div>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="1-2">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">📝</span>
+        <span class="passo-titulo">Preencher o cadastro com CPF e e-mail</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">Para criar sua conta no Gov.br você vai precisar do seu CPF e de um e-mail que você realmente acessa.</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Digite seu <strong>CPF</strong> no campo indicado.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Digite seu <strong>e-mail pessoal</strong> (o que você acessa normalmente).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div>Crie uma <strong>senha forte</strong> (letras, números e símbolos).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">4</div><div>Clique em <strong>"Próximo"</strong> e confirme o e-mail abrindo o link enviado para sua caixa de entrada.</div></div>
+        </div>
+        <div class="alerta">
+          <strong>⚠️ Atenção</strong>
+          Use um e-mail que você acessa com frequência. O Gov.br vai enviar um código de confirmação para esse endereço.
+        </div>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="1-3">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">✅</span>
+        <span class="passo-titulo">Confirmar e acessar sua conta</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">Após confirmar o e-mail, sua conta Gov.br está criada!</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Acesse seu e-mail e clique no link de confirmação enviado pelo Gov.br.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Volte ao site do Gov.br e faça seu <strong>primeiro login</strong> com CPF e senha.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div>Sua conta está ativa! 🎉</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- ====== ETAPA 2 ====== -->
+  <div class="etapa-section" data-etapa="2">
+    <div class="etapa-header">
+      <div class="etapa-num verde">2</div>
+      <div class="etapa-title">
+        <h2>Criar a CTPS Digital (site)</h2>
+        <p>A Carteira de Trabalho Digital substitui o documento físico antigo</p>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="2-1">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">💻</span>
+        <span class="passo-titulo">Acessar o site da CTPS Digital</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">O cadastro da CTPS Digital deve ser feito <strong>pelo site</strong>, na escola, durante o horário de aula e com acompanhamento do professor ou coordenação.</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Acesse o link abaixo (site oficial do Ministério do Trabalho).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Clique em <strong>"Entrar com Gov.br"</strong>.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div>Digite o CPF e a senha da sua conta Gov.br criada na Etapa 1.</div></div>
+        </div>
+        <a href="https://servicos.mte.gov.br/spme-v2/#/login" target="_blank" class="link-btn verde-btn">🔗 Abrir CTPS Digital</a>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="2-2">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">🪪</span>
+        <span class="passo-titulo">Completar o cadastro da CTPS</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">Após fazer login, você verá o painel da CTPS Digital. Confirme e complete seus dados pessoais.</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Verifique se seu <strong>nome completo</strong> e <strong>data de nascimento</strong> estão corretos.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Preencha o <strong>endereço completo</strong> (rua, número, bairro, cidade, estado).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div>Confirme o <strong>e-mail</strong> e adicione um <strong>número de celular</strong>.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">4</div><div>Salve as informações.</div></div>
+        </div>
+        <div class="dica">
+          <strong>💡 O que é a CTPS Digital?</strong>
+          É a versão digital da antiga "carteira de trabalho" física. Nela ficam registrados todos os seus empregos formais ao longo da vida.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- ====== ETAPA 3 ====== -->
+  <div class="etapa-section" data-etapa="3">
+    <div class="etapa-header">
+      <div class="etapa-num azul">3</div>
+      <div class="etapa-title">
+        <h2>Cadastrar no Emprega Brasil</h2>
+        <p>A plataforma de vagas de emprego do governo federal</p>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="3-1">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">🇧🇷</span>
+        <span class="passo-titulo">Acessar o portal Emprega Brasil</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">O Emprega Brasil é o sistema nacional de vagas de emprego. Sem cadastro aqui, você não aparece para as empresas que buscam trabalhadores.</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Clique no botão abaixo para abrir o portal.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Clique em <strong>"Entrar com Gov.br"</strong> e faça login com suas credenciais.</div></div>
+        </div>
+        <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/sistema-nacional-de-emprego-sine/portal-emprega-brasil" target="_blank" class="link-btn">🔗 Abrir Emprega Brasil</a>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="3-2">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">📋</span>
+        <span class="passo-titulo">Preencher o currículo completo</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">Esta etapa é muito importante: <strong>todos os campos devem ser preenchidos</strong>. Um cadastro incompleto não aparece para os empregadores.</p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div><strong>Dados pessoais:</strong> nome, CPF, endereço, contato, data de nascimento.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div><strong>Escolaridade:</strong> informe que você está cursando o Ensino Médio Técnico, nome da escola e curso técnico.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div><strong>Habilidades/Competências:</strong> lista habilidades que você tem (informática, inglês, etc.).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">4</div><div><strong>Experiência profissional:</strong> se nunca trabalhou, deixe em branco ou indique "sem experiência".</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">5</div><div><strong>Área de interesse:</strong> selecione a área em que deseja trabalhar (ex.: TI, Administração, Saúde...).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">6</div><div>Clique em <strong>"Salvar"</strong> em cada seção.</div></div>
+        </div>
+        <div class="alerta">
+          <strong>⚠️ Não deixe campos em branco!</strong>
+          O sistema filtra cadastros incompletos. Preencha tudo, mesmo que seja o básico.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- ====== ETAPA 4 ====== -->
+  <div class="etapa-section" data-etapa="4">
+    <div class="etapa-header">
+      <div class="etapa-num amarelo">4</div>
+      <div class="etapa-title">
+        <h2>Baixar o App da CTPS Digital</h2>
+        <p>Feito em casa — pelo celular seu ou do seu responsável</p>
+      </div>
+    </div>
+
+    <div class="passo-card" data-passo="4-1">
+      <div class="passo-header" onclick="togglePasso(this)">
+        <div class="passo-check" onclick="event.stopPropagation(); toggleCheck(this)">✓</div>
+        <span class="passo-icon">📲</span>
+        <span class="passo-titulo">Instalar o aplicativo no celular</span>
+        <span class="passo-chevron">▼</span>
+      </div>
+      <div class="passo-body">
+        <p class="passo-desc">O aplicativo da CTPS Digital é o único jeito de receber notificações de vagas de emprego e cursos em tempo real. <strong>Esta etapa deve ser feita em casa, com seu celular ou com ajuda do seu responsável.</strong></p>
+        <div class="mini-passos">
+          <div class="mini-passo"><div class="mini-passo-num">1</div><div>Abra a <strong>Play Store</strong> (Android) ou <strong>App Store</strong> (iPhone).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">2</div><div>Pesquise por <strong>"Carteira de Trabalho Digital"</strong>.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">3</div><div>Instale o app oficial do <strong>Ministério do Trabalho e Emprego</strong>.</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">4</div><div>Abra o app e faça login com a conta <strong>Gov.br</strong> (CPF + senha).</div></div>
+          <div class="mini-passo"><div class="mini-passo-num">5</div><div>Ative as notificações quando o app solicitar.</div></div>
+        </div>
+        <a href="https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/Passo_a_Passo_CTPSDigital_APP_e_WEB.pdf" target="_blank" class="link-btn">📄 Ver passo a passo oficial (PDF)</a>
+        <div class="dica">
+          <strong>💡 Sem celular próprio?</strong>
+          Se você não tem celular, pode acompanhar vagas pelo site do Emprega Brasil diretamente. Converse com seu professor.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- ====== ETAPA 5 ====== -->
+  <div class="etapa-section" data-etapa="5">
+    <div class="etapa-header">
+      <div class="etapa-num verde">5</div>
+      <div class="etapa-title">
+        <h2>Conferir e confirmar tudo</h2>
+        <p>Checklist final para garantir que o cadastro está completo</p>
+      </div>
+    </div>
+
+    <div class="checklist-final">
+      <h3>✅ Marque tudo que você já fez:</h3>
+      <div class="check-item" onclick="toggleCheckItem(this)">
+        <div class="check-box">✓</div>
+        <span>Conta Gov.br criada e e-mail confirmado</span>
+      </div>
+      <div class="check-item" onclick="toggleCheckItem(this)">
+        <div class="check-box">✓</div>
+        <span>Login na CTPS Digital realizado com sucesso</span>
+      </div>
+      <div class="check-item" onclick="toggleCheckItem(this)">
+        <div class="check-box">✓</div>
+        <span>Dados pessoais preenchidos na CTPS Digital</span>
+      </div>
+      <div class="check-item" onclick="toggleCheckItem(this)">
+        <div class="check-box">✓</div>
+        <span>Cadastro no Emprega Brasil com todos os campos preenchidos</span>
+      </div>
+      <div class="check-item" onclick="toggleCheckItem(this)">
+        <div class="check-box">✓</div>
+        <span>App da CTPS Digital instalado no celular</span>
+      </div>
+      <div class="check-item" onclick="toggleCheckItem(this)">
+        <div class="check-box">✓</div>
+        <span>Notificações ativadas no aplicativo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-card">
+    <h3>🎯 Próximos passos</h3>
+    <p>Com o cadastro completo, você poderá receber alertas de vagas de emprego e programas de Jovem Aprendiz diretamente no celular. Acompanhe também pelo portal Emprega Brasil.</p>
+    <a href="https://docs.google.com/presentation/d/1jYB9Ig5oHOg6J_svQTOiJpYSprrmylgvabPwcsXAIHg/edit" target="_blank" class="link-btn" style="margin-right:8px">📊 Material DEP/SEED</a>
+    <a href="https://docs.google.com/spreadsheets/d/1ipGcpUR3YSPySLVqtp2IEhc5VXWtL9x8sbBG8gSYeC0/edit" target="_blank" class="link-btn verde-btn">📈 Registrar participação</a>
+    <p class="footer-seed">Of. Circular n.º 004/2026 — DEDUC/SEED/PR · Período: 30/03 a 17/04/2026<br>Material pedagógico de apoio — Ensino Médio Técnico</p>
+  </div>
+
+</div>
+
+<script>
+  // Toggle passo
+  function togglePasso(el) {
+    const body = el.nextElementSibling;
+    const chevron = el.querySelector('.passo-chevron');
+    body.classList.toggle('aberto');
+    chevron.classList.toggle('aberto');
+  }
+
+  // Toggle check individual do passo
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  // Toggle checklist final
+  function toggleCheckItem(el) {
+    const box = el.querySelector('.check-box');
+    box.classList.toggle('checked');
+    checkConcluido();
+  }
+
+  // Atualizar barra de progresso (baseado nas etapas)
+  function updateProgress() {
+    const etapas = document.querySelectorAll('.etapa-section');
+    const dotsContainer = document.getElementById('progress-dots');
+    const fill = document.getElementById('progress-fill');
+    const text = document.getElementById('progress-text');
+
+    let concluidas = 0;
+    const totalEtapas = 5;
+
+    // Contar etapas concluídas (todos os passos da etapa marcados)
+    etapas.forEach((etapa, i) => {
+      const passos = etapa.querySelectorAll('.passo-check');
+      const marcados = etapa.querySelectorAll('.passo-check.checked');
+      if (passos.length > 0 && passos.length === marcados.length) concluidas++;
+    });
+
+    fill.style.width = (concluidas / totalEtapas * 100) + '%';
+    text.textContent = concluidas + ' de ' + totalEtapas + ' etapas';
+
+    // Dots
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalEtapas; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'progress-step-dot';
+      if (i < concluidas) dot.classList.add('done');
+      else if (i === concluidas) dot.classList.add('active');
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function checkConcluido() {
+    const total = document.querySelectorAll('.check-item .check-box').length;
+    const checked = document.querySelectorAll('.check-item .check-box.checked').length;
+    const banner = document.getElementById('concluido');
+    if (checked === total) {
+      banner.style.display = 'block';
+      banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  // Inicializar
+  updateProgress();
+  // Abrir primeiro passo automaticamente
+  const first = document.querySelector('.passo-header');
+  if (first) {
+    const body = first.nextElementSibling;
+    const chevron = first.querySelector('.passo-chevron');
+    body.classList.add('aberto');
+    chevron.classList.add('aberto');
+  }
+</script>
+</body>
+</html>
